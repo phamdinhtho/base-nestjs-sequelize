@@ -9,14 +9,18 @@ export interface ISysError {
 }
 
 export class ErrorResponseDto {
-  @ApiProperty({ default: 'Message error detail' })
+  @ApiProperty({ example: 'Message error detail' })
   message: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: 400 })
+  statusCode: number;
+
+  @ApiProperty({ description: 'System error detail', required: false })
   sysError?: ISysError;
 
-  constructor(message: string, sysError?: ISysError) {
+  constructor(message: string, statusCode = 400, sysError?: ISysError) {
     this.message = message;
+    this.statusCode = statusCode;
     this.sysError = sysError;
   }
 }

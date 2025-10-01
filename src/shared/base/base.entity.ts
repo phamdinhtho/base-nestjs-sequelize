@@ -1,25 +1,25 @@
-import { Table, Column, PrimaryKey, AutoIncrement, CreatedAt, UpdatedAt, Model } from 'sequelize-typescript';
+import { Table, Column, PrimaryKey, Default, CreatedAt, UpdatedAt, Model, DataType } from 'sequelize-typescript';
 
 @Table({
   timestamps: true,
 })
 export abstract class BaseEntity<T> extends Model<T> {
   @PrimaryKey
-  @AutoIncrement
-  @Column
-  id: number;
+  @Default(DataType.UUIDV4)
+  @Column({ type: DataType.UUID })
+  id: string;
 
-  @Column({ field: 'created_by', allowNull: true })
-  createdBy: number;
+  @Column({ field: 'createdBy', allowNull: true, type: DataType.STRING })
+  createdBy: string;
 
-  @Column({ field: 'updated_by', allowNull: true })
-  updatedBy: number;
+  @Column({ field: 'updatedBy', allowNull: true, type: DataType.STRING })
+  updatedBy: string;
 
   @CreatedAt
-  @Column({ field: 'created_at' })
+  @Column({ field: 'createdAt', type: DataType.DATE })
   createdAt: Date;
 
   @UpdatedAt
-  @Column({ field: 'updated_at' })
+  @Column({ field: 'updatedAt', type: DataType.DATE })
   updatedAt: Date;
 }
